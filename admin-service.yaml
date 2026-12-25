@@ -4,7 +4,7 @@ spring:
   datasource:
     url: ${ADMIN_DB_URL:jdbc:postgresql://localhost:5432/solehub_admin}
     username: ${POSTGRES_USER:solehub}
-    password: ${POSTGRES_PASSWORD:change-me}
+    password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
