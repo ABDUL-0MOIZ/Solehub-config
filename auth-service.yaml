@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: auth-service
+
+  mongodb:
+    uri: ${AUTH_MONGODB_URI:mongodb://solehub_admin:change-me@localhost:27017/userdb?authSource=admin}
+    auto-index-creation: true
+server:
+  port: 8089
+security:
+  jwt:
+    private-key: ${JWT_PRIVATE_KEY_LOCATION:file:./private.pem}
+    public-key: ${JWT_PUBLIC_KEY_LOCATION:file:./public.pem}

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${ORDER_DB_URL:jdbc:postgresql://localhost:5432/solehub_orders}
+    username: ${POSTGRES_USER:solehub}
+    password: ${POSTGRES_PASSWORD:change-me}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY_LOCATION:file:./public.pem}
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 5000
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: solehub-order-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+
+server:
+  port: 8084
+
+solehub:
+  security:
+    internal-service-token: ${SOLEHUBE_INTERNAL_SERVICE_TOKEN:}
+  order:
+    reservation-minutes: ${ORDER_RESERVATION_MINUTES:15}
+    inventory-topic: ${INVENTORY_KAFKA_TOPIC:inventory.events}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

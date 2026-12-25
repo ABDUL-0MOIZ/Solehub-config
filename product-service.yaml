@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: ${PRODUCT_DB_URL:jdbc:postgresql://localhost:5432/${POSTGRES_DB:solehub_product}}
+    username: ${POSTGRES_USER:solehub}
+    password: ${POSTGRES_PASSWORD:@123}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY_LOCATION:file:./public.pem}
+   
+server:
+  port: 8083
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:dpnfb1lja}
+  api-key: ${CLOUDINARY_API_KEY:646433627986632}
+  api-secret: ${CLOUDINARY_API_SECRET:DSzMKQTgMW6dckdQz9A5nRUtksM}
