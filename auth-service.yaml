@@ -3,7 +3,7 @@ spring:
     name: auth-service
 
   mongodb:
-    uri: ${AUTH_MONGODB_URI:mongodb://solehub_admin:change-me@localhost:27017/userdb?authSource=admin}
+    uri: ${AUTH_MONGODB_URI}
     auto-index-creation: true
 server:
   port: 8089
